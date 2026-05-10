@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Optimistegroup — Teknoloji • Inovasyon • Ayiti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --gold: #C9A84C; --black: #0A0A08; --blue: #1A3A5C;
+  --white: #F5F2EB; --cream: #EDE9DE; --muted: #888880; --text: #1C1C18;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--black); color: var(--white); font-family: 'Newsreader', Georgia, serif; overflow-x: hidden; }
+
+/* NAV */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 1rem 1.5rem; display: flex; align-items: center; justify-content: space-between; background: rgba(10,10,8,0.93); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(201,168,76,0.2); }
+.nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); text-decoration: none; }
+.nav-logo span { color: var(--white); }
+.nav-cta { font-family: 'Space Mono', monospace; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; border: 1px solid var(--gold); color: var(--gold); padding: 0.45rem 0.9rem; text-decoration: none; }
+
+/* HERO */
+.hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 7rem 1.5rem 4rem; position: relative; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(26,58,92,0.4) 0%, transparent 60%); }
+.hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px); background-size: 40px 40px; }
+.hero-content { position: relative; z-index: 2; }
+.hero-tag { font-family: 'Space Mono', monospace; font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); display: flex; align-items: center; gap: 0.6rem; margin-bottom: 2rem; animation: fadeUp 0.8s 0.2s both; }
+.hero-tag::before { content: ''; width: 20px; height: 1px; background: var(--gold); }
+.hero h1 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(2.6rem, 11vw, 4.5rem); line-height: 1.0; letter-spacing: -0.02em; margin-bottom: 1.5rem; animation: fadeUp 0.9s 0.4s both; }
+.hero h1 em { font-style: italic; font-family: 'Newsreader', serif; font-weight: 300; color: var(--gold); }
+.hero-desc { font-size: 1rem; line-height: 1.8; color: rgba(245,242,235,0.6); margin-bottom: 2.5rem; animation: fadeUp 0.9s 0.6s both; }
+.hero-btns { display: flex; flex-wrap: wrap; gap: 1rem; animation: fadeUp 0.9s 0.8s both; }
+.btn-primary { font-family: 'Space Mono', monospace; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; background: var(--gold); color: var(--black); padding: 0.9rem 1.6rem; text-decoration: none; display: inline-block; }
+.btn-outline { font-family: 'Space Mono', monospace; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; border: 1px solid rgba(245,242,235,0.3); color: var(--white); padding: 0.9rem 1.6rem; text-decoration: none; display: inline-block; }
+
+/* TICKER */
+.ticker { background: var(--gold); padding: 0.75rem 0; overflow: hidden; }
+.ticker-track { display: flex; white-space: nowrap; animation: ticker 18s linear infinite; }
+.ticker-item { font-family: 'Space Mono', monospace; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--black); padding: 0 2rem; }
+
+/* SECTIONS */
+.section { padding: 4rem 1.5rem; display: block; }
+.section-tag { font-family: 'Space Mono', monospace; font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1rem; }
+.section-tag::before { content: ''; width: 18px; height: 1px; background: var(--gold); }
+h2 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.8rem, 8vw, 2.8rem); line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1rem; }
+h2 em { font-style: italic; font-family: 'Newsreader', serif; font-weight: 300; color: var(--gold); }
+
+/* SERVICES */
+.services-bg { background: var(--black); }
+.services-intro { font-size: 0.95rem; line-height: 1.8; color: rgba(245,242,235,0.55); margin-bottom: 2rem; }
+.services-grid { display: grid; grid-template-columns: 1fr; gap: 1px; background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.15); }
+.service-card { background: var(--black); padding: 1.8rem 1.5rem; position: relative; }
+.service-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.4s; }
+.service-card:hover { background: rgba(201,168,76,0.03); }
+.service-card:hover::before { transform: scaleX(1); }
+.service-num { font-family: 'Space Mono', monospace; font-size: 0.58rem; letter-spacing: 0.15em; color: var(--gold); opacity: 0.6; margin-bottom: 0.8rem; }
+.service-icon { font-size: 1.6rem; margin-bottom: 0.8rem; display: block; }
+.service-card h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; margin-bottom: 0.6rem; }
+.service-card p { font-size: 0.9rem; line-height: 1.7; color: rgba(245,242,235,0.55); }
+
+/* ABOUT */
+.about-bg { background: var(--cream); color: var(--text); }
+.about-bg .section-tag { color: #8B6914; }
+.about-bg .section-tag::before { background: #8B6914; }
+.about-bg h2 em { color: #8B6914; }
+.about-text p { font-size: 0.95rem; line-height: 1.85; color: #4a4a40; margin-bottom: 1rem; }
+.about-quote { margin-top: 1.5rem; padding: 1rem 1.2rem; border-left: 3px solid #8B6914; background: rgba(139,105,20,0.06); font-style: italic; font-size: 0.95rem; line-height: 1.7; color: #4a4a40; }
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 2rem; }
+.stat-box { background: var(--black); color: var(--white); padding: 1.2rem 0.8rem; position: relative; }
+.stat-box::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--gold); }
+.stat-value { font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 800; color: var(--gold); line-height: 1; margin-bottom: 0.3rem; }
+.stat-label { font-family: 'Space Mono', monospace; font-size: 0.55rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(245,242,235,0.5); }
+
+/* TEAM */
+.team-bg { background: #0d0d0b; }
+.team-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 2rem; }
+.team-card { padding: 1.8rem 1.5rem; text-align: center; background: rgba(255,255,255,0.02); border: 1px solid rgba(201,168,76,0.12); }
+.team-avatar { width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, var(--blue), var(--gold)); margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--white); }
+.team-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 0.3rem; }
+.team-role { font-family: 'Space Mono', monospace; font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+
+/* CONTACT */
+.contact-bg { background: var(--black); border-top: 1px solid rgba(201,168,76,0.12); }
+.contact-intro { font-size: 0.95rem; line-height: 1.8; color: rgba(245,242,235,0.55); margin-bottom: 2rem; }
+.contact-items { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2.5rem; }
+.contact-item { display: flex; gap: 1rem; align-items: flex-start; }
+.contact-icon { width: 38px; height: 38px; flex-shrink: 0; background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.25); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; }
+.contact-label { font-family: 'Space Mono', monospace; font-size: 0.55rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.2rem; }
+.contact-value { font-size: 0.88rem; color: rgba(245,242,235,0.7); }
+.contact-value a { color: inherit; text-decoration: none; }
+.form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+.form-group label { font-family: 'Space Mono', monospace; font-size: 0.55rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(245,242,235,0.4); }
+.form-group input, .form-group textarea { background: rgba(255,255,255,0.03); border: 1px solid rgba(201,168,76,0.18); padding: 0.8rem 1rem; color: var(--white); font-family: 'Newsreader', serif; font-size: 0.95rem; outline: none; transition: border-color 0.2s; width: 100%; border-radius: 0; -webkit-appearance: none; }
+.form-group input::placeholder, .form-group textarea::placeholder { color: rgba(245,242,235,0.2); }
+.form-group input:focus, .form-group textarea:focus { border-color: var(--gold); }
+.form-group textarea { min-height: 110px; resize: vertical; }
+.btn-submit { font-family: 'Space Mono', monospace; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; background: var(--gold); color: var(--black); border: none; padding: 1rem; cursor: pointer; width: 100%; }
+.form-success { display: none; text-align: center; padding: 2rem; font-family: 'Syne', sans-serif; font-size: 1.1rem; color: var(--gold); }
+
+/* FOOTER */
+footer { background: #070705; padding: 1.8rem 1.5rem; border-top: 1px solid rgba(201,168,76,0.1); display: flex; flex-direction: column; align-items: center; gap: 0.7rem; text-align: center; }
+.footer-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 0.85rem; letter-spacing: 0.15em; color: var(--gold); text-transform: uppercase; }
+.footer-copy { font-family: 'Space Mono', monospace; font-size: 0.55rem; letter-spacing: 0.08em; color: rgba(245,242,235,0.3); }
+.footer-fb a { font-family: 'Space Mono', monospace; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(245,242,235,0.4); text-decoration: none; }
+
+/* ANIMATIONS */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+@media (min-width: 768px) {
+  .section { padding: 6rem 4rem; }
+  nav { padding: 1.5rem 4rem; }
+  .hero { padding: 10rem 4rem 5rem; }
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .team-grid { grid-template-columns: repeat(3, 1fr); }
+  .stats-grid { grid-template-columns: repeat(4, 1fr); }
+  footer { flex-direction: row; justify-content: space-between; padding: 2rem 4rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">OG <span>Optimiste</span></a>
+  <a href="#contact" class="nav-cta">Pale Avèk Nou</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Teknoloji • Inovasyon • Ayiti 🇭🇹</div>
+    <h1>Nou Bati<br><em>Lavni</em><br>Dijital Ou a</h1>
+    <p class="hero-desc">Optimistegroup kreye aplikasyon mobil ak sit entènèt pwofesyonèl ki ede biznis ou grandi nan laj dijital la.</p>
+    <div class="hero-btns">
+      <a href="#services" class="btn-primary">Wè Sèvis Nou</a>
+      <a href="#contact" class="btn-outline">Kontakte Nou</a>
+    </div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">Devlopman Aplikasyon</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">Sit Entènèt Modèn</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">Sipò Teknik 24/7</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">Konsèy Dijital</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">Android & iOS</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">Baze Ayiti 🇭🇹</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">Devlopman Aplikasyon</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">Sit Entènèt Modèn</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">Sipò Teknik 24/7</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">Konsèy Dijital</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">Android & iOS</span><span class="ticker-item">✦</span>
+    <span class="ticker-item">Baze Ayiti 🇭🇹</span><span class="ticker-item">✦</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<div class="section services-bg reveal" id="services">
+  <div class="section-tag">Sa Nou Fè</div>
+  <h2>Sèvis <em>Nou Yo</em></h2>
+  <p class="services-intro">Nou ofri solisyon teknoloji konplè pou ede biznis ou avanse ak konfyans nan mond dijital la.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <span class="service-icon">📱</span>
+      <h3>Devlopman Aplikasyon</h3>
+      <p>Nou kreye aplikasyon mobil pwofesyonèl pou Android ak iOS ki fasil itilize epi ki bèl nan je kliyan ou yo.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <span class="service-icon">🌐</span>
+      <h3>Devlopman Sit Entènèt</h3>
+      <p>Nou konstwi sit entènèt modèn, rapid ak responsive ki reprezante biznis ou dwat sou entènèt la.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <span class="service-icon">🛠️</span>
+      <h3>Sipò Teknik</h3>
+      <p>Ekip nou disponib pou ede ou regle tout pwoblèm teknik ak asire sistèm ou ap travay san pwoblèm.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <span class="service-icon">📊</span>
+      <h3>Konsèy Dijital</h3>
+      <p>Nou ede ou planifye estrateji dijital ou pou maksimize prezans ou sou entènèt ak ogmante vant ou.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="section about-bg reveal" id="about">
+  <div class="section-tag">Ki Nou Ye</div>
+  <h2>Yon Ekip <em>Pasyonè</em><br>pou Teknoloji</h2>
+  <div class="about-text">
+    <p>Optimistegroup se yon konpayi teknoloji ayisyen ki dedye pou kreye solisyon dijital ki chanje vi moun ak biznis yo. Nou kwè nan pouvwa teknoloji pou transfòme Ayiti.</p>
+    <p>Nou travay ak pasyon, pwofesyonalis ak yon angajman solid pou bay kliyan nou yo sèvis ki depase atant yo.</p>
+    <blockquote class="about-quote">"Teknoloji pa gen fwontyè — epi nou bati pon ant Ayiti ak mond dijital la."</blockquote>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-box"><div class="stat-value">100%</div><div class="stat-label">Kalite</div></div>
+    <div class="stat-box"><div class="stat-value">🇭🇹</div><div class="stat-label">Baze Ayiti</div></div>
+    <div class="stat-box"><div class="stat-value">24/7</div><div class="stat-label">Sipò</div></div>
+    <div class="stat-box" style="background:var(--gold)"><div class="stat-value" style="color:var(--black)">∞</div><div class="stat-label" style="color:rgba(0,0,0,0.6)">Pasyon</div></div>
+  </div>
+</div>
+
+<!-- TEAM -->
+<div class="section team-bg reveal" id="team">
+  <div class="section-tag">Our Team</div>
+  <h2>Ekip <em>Nou</em></h2>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-avatar">PT</div>
+      <div class="team-name">P. Toussaint</div>
+      <div class="team-role">Fondatè & CEO</div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar" style="background:linear-gradient(135deg,#c0392b,#c9a84c)">OG</div>
+      <div class="team-name">Ekip Teknik</div>
+      <div class="team-role">Devlopman & Dezay</div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar" style="background:linear-gradient(135deg,#1a3a5c,#c9a84c)">S+</div>
+      <div class="team-name">Ekip Sipò</div>
+      <div class="team-role">Kliyan & Asistans</div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="section contact-bg reveal" id="contact">
+  <div class="section-tag">Jwenn Nou</div>
+  <h2>Pare pou <em>Kòmanse?</em></h2>
+  <p class="contact-intro">Kontakte nou jodi a epi ann pale sou bezwen ou yo. Nou la pou ou.</p>
+  <div class="contact-items">
+    <div class="contact-item">
+      <div class="contact-icon">📞</div>
+      <div><div class="contact-label">Telefòn</div><div class="contact-value"><a href="tel:+50935836661">+509 3583 6661</a></div></div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">✉️</div>
+      <div><div class="contact-label">Imèl</div><div class="contact-value"><a href="mailto:isteah.ptoussaint14@gmail.com">isteah.ptoussaint14@gmail.com</a></div></div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">📍</div>
+      <div><div class="contact-label">Adrès</div><div class="contact-value">Cité Verna, Saint-Marc, Haïti</div></div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">👤</div>
+      <div><div class="contact-label">Facebook</div><div class="contact-value"><a href="https://facebook.com/Optimistegroup" target="_blank">Optimistegroup →</a></div></div>
+    </div>
+  </div>
+  <div id="contactForm">
+    <div class="form-group"><label>Non ou</label><input type="text" placeholder="Antre non ou" id="fname"></div>
+    <div class="form-group"><label>Imèl ou</label><input type="email" placeholder="Antre imèl ou" id="femail"></div>
+    <div class="form-group"><label>Mesaj ou</label><textarea placeholder="Antre mesaj ou" id="fmessage"></textarea></div>
+    <button class="btn-submit" onclick="submitForm()">Voye Mesaj →</button>
+  </div>
+  <div class="form-success" id="formSuccess">✅ Mesaj ou voye! Nou pral kontakte ou byento.</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">OG Optimistegroup</div>
+  <div class="footer-copy">© 2026 Optimistegroup. Tout dwa rezève. 🇭🇹</div>
+  <div class="footer-fb"><a href="https://facebook.com/Optimistegroup" target="_blank">Facebook →</a></div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting) x.target.classList.add('visible'); }), { threshold: 0.05 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+function submitForm() {
+  const n = document.getElementById('fname').value;
+  const e = document.getElementById('femail').value;
+  const m = document.getElementById('fmessage').value;
+  if (!n || !e || !m) { alert('Tanpri ranpli tout chan yo.'); return; }
+  document.getElementById('contactForm').style.display = 'none';
+  document.getElementById('formSuccess').style.display = 'block';
+}
+</script>
+</body>
+</html>
